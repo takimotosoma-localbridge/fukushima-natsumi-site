@@ -630,6 +630,19 @@ body.fk .support .alt-contact{color:var(--gd)}
 body.fk .support .alt-contact a{color:var(--red);background:none}
 a.rabbit-link{display:contents}
 
+/* =====================================================================
+   長い文章は、文節ごとではなく日本語の通常の組み方（行末までしっかり詰める）で折り返す。
+   文節ごとの改行は、見出し・名前・短いラベルだけに使う。
+   （文節ごとだと、長い文章では行の長さがバラバラになり、改行が多く見えて読みにくいため）
+   ===================================================================== */
+.greet p,.card p,.ep p,.mic p,.view p,p.lead,p.note,p.iglead,.sform .pnote,.support .alt-contact,
+.support .perks li>span:last-child,.ppb p{
+  word-break:normal;overflow-wrap:break-word;line-break:strict;text-wrap:pretty}
+.greet p,.card p,.ep p,.view p{text-align:justify}
+/* 長い文章の中では、かっこのかたまりも普通の文字として流す（行末の「（」は禁則処理で防がれる） */
+.greet p .nb,.card p .nb,.ep p .nb,.mic p .nb,.view p .nb,p.lead .nb,p.note .nb{display:inline}
+@media(max-width:560px){ body.fk .greet{padding:20px 16px 20px 22px} }
+
 /* かっこ書きの途中で改行しない */
 .nb{display:inline-block}
 </style>
